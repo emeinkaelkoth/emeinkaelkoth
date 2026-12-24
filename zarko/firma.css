@@ -1,7 +1,7 @@
 /* Firma de Zarko Razzan
    mar.gif   -> portada
    golpe.gif -> al pasar el cursor (si falta, se ve el mar) */
-.zk{position:relative;width:489px;max-width:100%;height:200px;margin:auto;overflow:hidden;background:#000}
+.zk{-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000),linear-gradient(#0000,#000 25%,#000 75%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect;position:relative;width:489px;max-width:100%;height:200px;margin:auto;overflow:hidden;background:#000}
 .zk i,.zk p{position:absolute;inset:0;margin:0}
 .zk i{background:url(mar.gif) center/cover;filter:grayscale(1) brightness(.55)}
 .zk i.zb{background-image:url(golpe.gif),url(mar.gif)}
