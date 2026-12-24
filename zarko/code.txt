@@ -1,0 +1,1 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/emeinkaelkoth/emeinkaelkoth@main/zarko/firma.css"><div class="zk"><i class="zb"></i><p class="zb">He vuelto con hambre</p><i class="za"></i><p class="za">El mar devuelve lo que no puede digerir.</p></div><div class="kaelkoth">LEYENDAS DE KAELKOTH</div>
