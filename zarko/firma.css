@@ -1,11 +1,13 @@
-/* Firma de Zarko Razzan (portada > niebla > fuego)
+/* Firma de Zarko Razzan
    mar.gif   -> portada
-   golpe.gif -> al pasar el cursor (si falta, se ve el mar) */
+   golpe.gif -> al pasar el cursor (si falta, se ve el mar)
+   --c       -> color del grupo, se pone en el style de la firma */
 .zk{-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000),linear-gradient(#0000,#000 25%,#000 75%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect;position:relative;width:489px;max-width:100%;height:200px;margin:auto;overflow:hidden;background:#000}
 .zk i,.zk p{position:absolute;inset:0;margin:0}
 .zk i{background:url(mar.gif) center/cover;filter:grayscale(1) brightness(.55)}
 .zk i.zb{background-image:url(golpe.gif),url(mar.gif)}
 .zk p{display:grid;place-items:center;text-align:center;color:#dfdcdc;text-shadow:0 0 5px #000,0 0 14px #000;font:italic 17px/26px "Playfair Display",serif;letter-spacing:2px}
+.zk p{z-index:2}
 .zk p.zb{font:400 min(46px,10vw)/1 UnifrakturMaguntia,serif;letter-spacing:0}
 
 /* Portada: lenta, respira */
@@ -17,10 +19,15 @@
 .zk .zn{inset:-60%;opacity:0;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22600%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.007 .01%22 numOctaves=%225%22 seed=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .46 0 0 0 0 .47 0 0 0 0 .49 2.1 0 0 0 -.55%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23f)%22/%3E%3C/svg%3E") center/600px 600px}
 
 /* Fuego */
-.zk .zf{opacity:0;overflow:hidden;background:#000;mix-blend-mode:screen;filter:brightness(2.1);transition:opacity 1s}
+.zk .zf{opacity:0;overflow:hidden;background:#000;mix-blend-mode:screen;filter:brightness(2) contrast(1.9);transition:opacity 1s}
 .zk .zf:before,.zk .zf:after{content:"";position:absolute;inset:0 0 -600px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.0233 .01%22 numOctaves=%224%22 seed=%228%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%223.4 0 0 0 -1.12 3.4 0 0 0 -1.12 3.4 0 0 0 -1.12 0 0 0 0 1%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23f)%22/%3E%3C/svg%3E") 0 0/300px 300px;animation:zk-sube 1.5s linear infinite}
 .zk .zf:after{background-size:437px 200px;mix-blend-mode:multiply;animation:zk-sube2 .8s linear infinite}
-.zk .zf b{position:absolute;inset:0;z-index:1;mix-blend-mode:multiply;background:linear-gradient(0deg,#ff7d22,#f04c0c 22%,#8a2204 48%,#4a0f02 75%,#240500)}
+.zk .zf b{position:absolute;inset:0;z-index:1;mix-blend-mode:multiply;background:linear-gradient(0deg,#8c8c8c,#666 25%,#3e3e3e 52%,#262626 78%,#101010)}
+
+/* Color del grupo, difuminado */
+.zk:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color;opacity:.3;transition:opacity 1s;background:radial-gradient(60% 85% at 50% 60%,var(--c,#848484) 30%,#0000)}
+.zk:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:0;transition:opacity 1s;background:radial-gradient(60% 85% at 50% 60%,color-mix(in srgb,var(--c,#848484),#fff 25%) 20%,#0000)}
+.zk:hover:after,.zk:hover:before{opacity:1;transition:opacity .5s .7s}
 
 /* Al pasar el cursor */
 .zk:hover .za{scale:7;opacity:0;transition:scale .6s cubic-bezier(.7,0,1,.6),opacity .2s .4s}
@@ -28,19 +35,19 @@
 .zk:hover .zb,.zk:hover .zf{opacity:1;transition:opacity 0s .55s}
 .zk:hover .zf{animation:zk-prende .7s .55s ease-out both}
 .zk:hover i.zb{animation:zk-golpe .55s .55s both}
-.zk:hover p.zb{transition-delay:.72s;animation:zk-golpe .5s .72s both,zk-ascua .13s 1.3s infinite alternate;color:#fff3dc;text-shadow:0 0 3px #000,0 0 9px #000,0 0 22px #ff5a00}
+.zk:hover p.zb{transition-delay:.72s;animation:zk-golpe .5s .72s both,zk-ascua .13s 1.3s infinite alternate;color:#f2f0f0;text-shadow:0 0 3px #000,0 0 9px #000,0 0 22px var(--c,#848484)}
 
 @keyframes zk-mar{to{transform:scale(1.25)}}
 @keyframes zk-respira{0%{filter:blur(2px) opacity(.25)}}
 @keyframes zk-niebla{0%{opacity:0;transform:scale(.8)}45%{opacity:1;transform:scale(1.7) rotate(5deg)}62%{opacity:1}to{opacity:0;transform:scale(5) rotate(16deg)}}
-@keyframes zk-prende{0%{filter:brightness(11);transform:scale(2.4)}30%{filter:brightness(4);transform:scale(1.15) translate(-9px,5px)}50%{transform:scale(1.1) translate(8px,-4px)}}
+@keyframes zk-prende{0%{filter:brightness(11) contrast(1);transform:scale(2.4)}30%{filter:brightness(4) contrast(1.2);transform:scale(1.15) translate(-9px,5px)}50%{transform:scale(1.1) translate(8px,-4px)}}
 @keyframes zk-sube{to{transform:translateY(-300px)}}
 @keyframes zk-sube2{to{transform:translateY(-200px)}}
-@keyframes zk-ascua{to{text-shadow:0 0 3px #000,0 0 9px #000,0 0 38px #ff7a1e}}
+@keyframes zk-ascua{to{text-shadow:0 0 3px #000,0 0 9px #000,0 0 38px var(--c,#848484)}}
 @keyframes zk-golpe{
   0%{transform:scale(4)}
   25%{transform:scale(.95) translate(-12px,6px)}
   45%{transform:scale(1.08) translate(10px,-5px)}
   65%{transform:scale(1.03) translate(-6px,3px)}
 }
-@media (prefers-reduced-motion:reduce){.zk *,.zk :before,.zk :after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.zk *,.zk:after,.zk:before,.zk :before,.zk :after{animation:none!important;transition:none!important}}
